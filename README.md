@@ -57,8 +57,8 @@ $ python -m pip install zipcodes
 ```
 
 Zipcodes 2.x supports Python 3.9+ and ships prebuilt wheels for Linux
-(x86_64, aarch64, musl), macOS, and Windows. Installing from the source
-distribution requires a Rust toolchain. Python 2.6+/3.2+ users are
+(x86_64, aarch64, riscv64, musl), macOS, and Windows. Installing from the
+source distribution requires a Rust toolchain. Python 2.6+/3.2+ users are
 automatically served the pure-Python 1.3.0 release by pip.
 
 ### Rust
