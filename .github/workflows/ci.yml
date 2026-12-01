@@ -35,6 +35,10 @@ jobs:
           # macos-latest runners are arm64; CPython 3.9 has no arm64 build
           - os: macos-latest
             python-version: "3.9"
+          # Fork validation only: ubuntu-latest is Ubuntu 26.04, for which
+          # actions/setup-python has no CPython 3.9 build
+          - os: ubuntu-latest
+            python-version: "3.9"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
