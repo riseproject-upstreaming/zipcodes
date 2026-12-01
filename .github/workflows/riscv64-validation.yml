@@ -1,0 +1,44 @@
+# Fork validation only: build the riscv64 wheel exactly as the release
+# wheels matrix does, then install and test it under QEMU. Not meant for
+# upstream.
+name: riscv64 validation
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build wheel
+        uses: PyO3/maturin-action@v1
+        with:
+          target: riscv64
+          manylinux: auto
+          command: build
+          args: --release --out dist
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: riscv64
+      - name: Install wheel and run tests on riscv64
+        run: |
+          docker run --rm --platform linux/riscv64 -v "$PWD:/src" -w /src \
+            ubuntu:24.04 sh -euxc '
+              uname -m
+              apt-get update
+              apt-get install -y --no-install-recommends python3-venv
+              python3 -m venv /tmp/venv
+              . /tmp/venv/bin/activate
+              pip install --upgrade pip
+              pip install --no-index --find-links dist zipcodes
+              pip install pytest
+              python tests/__init__.py
+              pytest tests/ -q -p no:cacheprovider
+            '
